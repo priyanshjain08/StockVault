@@ -194,8 +194,6 @@ If you find the project useful, feel free to ⭐ the repository!
 
 ------------------------------------------------------------------------
 
----
-
 <p align="center">
   Crafted with ❤️ by <strong>Priyansh Jain</strong>
 </p>
