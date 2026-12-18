@@ -2,9 +2,6 @@
 
 ### Warehouse & Inventory Management System
 
-**Crafted with ❤️ by Priyansh Jain**
-
-
 StockVault is a menu-driven **C console application** for managing
 warehouse inventory. It brings product, supplier, storage-location, and
 stock-transaction operations together in one place, with text-file
@@ -196,4 +193,10 @@ practical inventory-management workflows.
 If you find the project useful, feel free to ⭐ the repository!
 
 ------------------------------------------------------------------------
+
+---
+
+<p align="center">
+  Crafted with ❤️ by <strong>Priyansh Jain</strong>
+</p>
 
