@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#0f1113">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockVault — Warehouse Management in C, running in your browser</title>
+<meta name="description" content="StockVault is a warehouse management system written in C, compiled to WebAssembly. Try the full program in the terminal below.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top"><span class="crate"></span>StockVault</a>
+  <nav>
+    <a href="#terminal">Terminal</a>
+    <a href="#modules">Modules</a>
+    <a href="#how">How it works</a>
+    <a class="btn small" id="gh1" href="https://github.com/priyanshjain08/StockVault">GitHub ↗</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="tag">WAREHOUSE MANAGEMENT · WRITTEN IN C · RUNS IN WEBASSEMBLY</p>
+    <h1>Every crate, counted.<br>Right here in your browser.</h1>
+    <p class="lead">StockVault is a console-based inventory system built from scratch in C — products, suppliers, storage racks, stock movements and reports. The original code now runs as WebAssembly, so you can try the real thing without installing anything.</p>
+    <div class="cta">
+      <a class="btn" href="#terminal">Launch terminal ↓</a>
+      <a class="btn ghost" id="gh2" href="https://github.com/priyanshjain08/StockVault">View source</a>
+    </div>
+    <div class="stripe"></div>
+    <dl class="stats">
+      <div><dt>4,400+</dt><dd>lines of C</dd></div>
+      <div><dt>9</dt><dd>modules</dd></div>
+      <div><dt>0</dt><dd>dependencies</dd></div>
+      <div><dt>~155 KB</dt><dd>WASM binary</dd></div>
+    </dl>
+  </section>
+
+  <section id="terminal" class="wrap">
+    <div class="head"><h2>Try it live</h2><p>This is the actual C program. Click the screen and type — menu numbers, then Enter. Your data is saved in this browser.</p></div>
+    <div class="scanner">
+      <div class="bar">
+        <span class="led" id="led"></span><span class="title">CONTROL PANEL · stockvault.wasm</span>
+        <span class="spacer"></span>
+        <button id="b-restart" title="Restart the program">Restart</button>
+        <button id="b-export" title="Download your data as JSON">Export</button>
+        <button id="b-reset" title="Erase saved data" class="danger">Reset data</button>
+      </div>
+      <div class="screen" id="screen" tabindex="0"><span id="out"></span><input id="in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal input"><span class="cursor" id="cur"></span></div>
+      <div class="status" id="status">Loading…</div>
+    </div>
+    <p class="hint">Tip: start with <b>6</b> (Storage Locations) and <b>5</b> (Suppliers), then add Products and book Stock Inward.</p>
+  </section>
+
+  <section id="modules" class="wrap">
+    <div class="head"><h2>What's inside</h2><p>Nine modules, one flat-file data store.</p></div>
+    <div class="grid">
+      <article><i>01</i><h3>Dashboard</h3><p>Live summary: total products, stock units, low-stock and out-of-stock items, locations.</p></article>
+      <article><i>02</i><h3>Products</h3><p>Add, view, search and delete products with ID, category, quantity and price — plus a recycle bin.</p></article>
+      <article><i>03</i><h3>Stock Inward</h3><p>Record goods received and update quantities automatically.</p></article>
+      <article><i>04</i><h3>Stock Outward</h3><p>Dispatch stock with validation so shelves never go negative.</p></article>
+      <article><i>05</i><h3>Suppliers</h3><p>Maintain supplier contacts: person, phone and email, with soft delete.</p></article>
+      <article><i>06</i><h3>Storage Locations</h3><p>Sections, rack numbers and capacity for every bay in the warehouse.</p></article>
+      <article><i>07</i><h3>Inventory</h3><p>Browse and filter the current stock position across the warehouse.</p></article>
+      <article><i>08</i><h3>Transactions</h3><p>A history of every inward and outward movement.</p></article>
+      <article><i>09</i><h3>Reports</h3><p>Stock, low-stock and movement reports generated from the data files.</p></article>
+    </div>
+  </section>
+
+  <section id="how" class="wrap">
+    <div class="head"><h2>How it works</h2><p>No rewrite — the same C source, compiled for the web.</p></div>
+    <ol class="steps">
+      <li><b>Compile</b><span>The C files are built to WebAssembly (WASI) with <code>zig cc</code>. A tiny shim replaces Windows-only <code>conio.h</code>.</span></li>
+      <li><b>Pause &amp; resume</b><span>Binaryen's Asyncify lets blocking calls like <code>scanf</code> and <code>getch</code> wait for your keystrokes.</span></li>
+      <li><b>Virtual disk</b><span>A small JS filesystem serves <code>fopen</code>/<code>rename</code>/<code>remove</code> and persists the <code>data/</code> files to localStorage.</span></li>
+    </ol>
+    <h3 class="sub">Run it natively</h3>
+<pre class="code">git clone https://github.com/priyanshjain08/StockVault
+cd StockVault/src
+gcc *.c -o stockvault      <span class="c"># Windows (MinGW) — uses conio.h</span>
+./stockvault</pre>
+  </section>
+</main>
+
+<footer><div class="stripe"></div><p>StockVault · built by <a href="https://github.com/priyanshjain08">Priyansh Jain</a> · <a id="gh3" href="https://github.com/priyanshjain08/StockVault">GitHub</a></p></footer>
+<script src="runtime.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
