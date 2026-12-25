@@ -56,30 +56,45 @@ Complete inventory, low stock, out of stock, stock inward, stock outward, produc
 - **Firebase Hosting** for the live demo
 
 ---
-
 ## 📁 Project Structure
 
 ```text
-StockVault/
-├── main.c
-├── stockvault.h
-├── dashboard.c
-├── products.c
-├── suppliers.c
-├── storage.c
-├── inventory.c
-├── transactions.c
-├── reports.c
-├── validation.c
-└── data/
-    ├── products.txt
-    ├── deleted_products.txt
-    ├── suppliers.txt
-    ├── deleted_suppliers.txt
-    ├── locations.txt
-    ├── deleted_locations.txt
-    ├── inward.txt
-    └── outward.txt
+StockVault-website/
+├── index.html              # Web page
+├── style.css               # Page styling
+├── app.js                  # Web app logic
+├── runtime.js              # WebAssembly runtime support
+├── stockvault.wasm         # Compiled C program
+├── build.sh                # WebAssembly build script
+├── firebase.json           # Firebase Hosting configuration
+├── .firebaserc             # Firebase project settings
+├── .gitignore
+├── .nojekyll
+├── README.md
+├── src/
+│   ├── main.c              # Entry point and main menu
+│   ├── stockvault.h        # Shared declarations
+│   ├── dashboard.c         # Inventory summary
+│   ├── products.c          # Product management
+│   ├── suppliers.c         # Supplier management
+│   ├── storage.c           # Storage locations
+│   ├── inventory.c         # Inventory views
+│   ├── transactions.c      # Stock inward and outward
+│   ├── reports.c           # Reports
+│   ├── validation.c        # Input validation
+│   ├── wasm_shim.c         # WebAssembly compatibility code
+│   └── shim/
+│       └── conio.h         # Replacement console header
+├── data/
+│   ├── products.txt
+│   ├── deleted_products.txt
+│   ├── suppliers.txt
+│   ├── deleted_suppliers.txt
+│   ├── locations.txt
+│   ├── deleted_locations.txt
+│   ├── inward.txt
+│   └── outward.txt
+└── public/                 # Copy of the site files for Firebase Hosting
 ```
 
 Each source file handles a separate part of the application.
